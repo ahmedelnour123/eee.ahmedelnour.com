@@ -1,6 +1,6 @@
 # Ahmed Elnour: electrical engineering portfolio
 
-A separate portfolio for electrical, control and instrumentation jobs, planned for eee.ahmedelnour.com.
+A separate portfolio for electrical, control and instrumentation jobs, at eee.ahmedelnour.com.
 The main site (interactive and game development) is its own repository, in `../ahmedelnour123.github.io`.
 
 Plain HTML, CSS and JS: no build step, no dependencies. Open `index.html` in a browser to preview it.
@@ -22,9 +22,8 @@ Copy its PDF to `cv/electrical-engineer.pdf`.
 
 ## Publish
 
-Not published yet. GitHub Pages allows one custom domain per repository, so this site needs its own GitHub repository,
-with Pages turned on for `master`, and a DNS record for `eee` on ahmedelnour.com. `CNAME` and the link preview tag in
-`index.html` already use `eee.ahmedelnour.com`.
+Published at eee.ahmedelnour.com with GitHub Pages, from `master`. Every push to `master` updates the live site.
+GitHub Pages allows one custom domain per repository, so `CNAME` must stay `eee.ahmedelnour.com`.
 
 ## Facts
 
