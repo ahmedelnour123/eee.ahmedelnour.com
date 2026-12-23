@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ahmed Elnour | Electrical and Electronics Engineer</title>
+  <meta name="description" content="Ahmed Elnour, electrical and electronics engineer in Dubai, specialized in control and instrumentation: power system simulation, fault detection, sensors and device control.">
+  <meta name="theme-color" content="#cbd0cc">
+
+  <!-- Link previews. The address assumes the site is published at eee.ahmedelnour.com, see README.md. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ahmed Elnour">
+  <meta property="og:title" content="Ahmed Elnour | Electrical and Electronics Engineer">
+  <meta property="og:description" content="Control and instrumentation engineer in Dubai: power system simulation, fault detection, sensors and device control.">
+  <meta property="og:image" content="https://eee.ahmedelnour.com/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ahmed Elnour, electrical and electronics engineer, above a three-phase line with one phase open">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/barlow-semi-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/eee.css">
+</head>
+<body>
+  <a class="skip-link" href="#project">Skip to the graduation project</a>
+
+  <header id="top" class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a href="#project">Project</a>
+      <a href="#hardware">Sensors and devices</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="intro">
+      <h1>Ahmed Elnour</h1>
+      <div>
+        <p class="lead">Electrical and electronics engineer in Dubai, specialized in control and instrumentation. I've simulated power system faults, tuned sensor systems, and written the software that ties devices together.</p>
+        <div class="actions">
+          <a class="btn btn-main" href="cv/electrical-engineer.pdf" download="Ahmed Elnour - Electrical and Electronics Engineer.pdf">Download my CV</a>
+          <a class="btn" href="mailto:ahmed.elnour.official@gmail.com">Email me</a>
+          <a class="btn" href="#breaker">Try the live diagram</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- The working panel: a simplified version of the graduation project's network -->
+  <section class="panel wrap" aria-labelledby="panel-title">
+    <div class="panel-top">
+      <div>
+        <h2 class="plate" id="panel-title">Lose a phase</h2>
+        <p>This diagram is live. Press the red button to break the line, and see who notices. It is the fault my graduation project learned to detect.</p>
+      </div>
+      <div class="controls">
+        <fieldset class="switch">
+          <legend>Transformer connection</legend>
+          <label><input type="radio" name="winding" value="delta" checked><span>Wye-delta</span></label>
+          <label><input type="radio" name="winding" value="wye"><span>Wye-wye</span></label>
+        </fieldset>
+      </div>
+    </div>
+
+    <div class="mimic-wrap">
+    <button class="btn btn-breaker" id="breaker" type="button">Open phase A</button>
+    <svg class="mimic" id="mimic" viewBox="0 0 1060 200" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Three-phase line from a generator, through a step-up transformer, a breaker on phase A and a step-down transformer, to the load">
+      <g class="wires">
+        <path class="a" d="M70 60H598"/><path class="b" d="M70 100H1000"/><path class="c" d="M70 140H1000"/>
+        <path class="a lost" d="M642 60H800"/>
+        <path class="a load-a" d="M800 60H1000"/>
+      </g>
+      <g class="blade"><line class="a" x1="598" y1="60" x2="642" y2="60"/><circle cx="598" cy="60" r="5"/><circle cx="642" cy="60" r="5"/><rect class="hit" x="580" y="24" width="80" height="66"/></g>
+      <g class="gear">
+        <circle cx="70" cy="100" r="54"/><path d="M42 100q14-28 28 0t28 0"/>
+        <circle class="body" cx="268" cy="100" r="54"/><circle class="body" cx="326" cy="100" r="54"/>
+        <circle class="body" cx="776" cy="100" r="54"/><circle class="body" cx="834" cy="100" r="54"/>
+        <circle cx="268" cy="100" r="54"/><circle cx="326" cy="100" r="54"/>
+        <circle cx="776" cy="100" r="54"/><circle cx="834" cy="100" r="54"/>
+        <rect x="984" y="42" width="60" height="116"/>
+      </g>
+      <g class="symbols">
+        <path d="M242 112l14-24 14 24z"/><path d="M340 88v13l-11 9M340 101l11 9"/>
+        <path d="M762 88v13l-11 9M762 101l11 9"/>
+        <path class="sec-delta" d="M838 112l14-24 14 24z"/><path class="sec-wye" d="M852 88v13l-11 9M852 101l11 9"/>
+      </g>
+      <g class="meters"><circle cx="696" cy="60" r="7"/><circle cx="696" cy="100" r="7"/><circle cx="696" cy="140" r="7"/>
+        <circle cx="928" cy="60" r="7"/><circle cx="928" cy="100" r="7"/><circle cx="928" cy="140" r="7"/></g>
+      <g class="tags">
+        <text x="70" y="186">Generator</text><text x="297" y="186">Step-up</text><text x="620" y="86">Breaker</text>
+        <text x="696" y="186">Meter 1</text><text x="805" y="186">Step-down</text><text x="928" y="186">Meter 2</text><text x="1014" y="186">Load</text>
+      </g>
+    </svg>
+    </div>
+
+    <div class="records">
+      <figure>
+        <figcaption><b>Meter 1:</b> line currents before the transformer</figcaption>
+        <svg id="scope-before" viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <p class="readout" id="read-before"></p>
+      </figure>
+      <figure>
+        <figcaption><b>Meter 2:</b> voltages at the load</figcaption>
+        <svg id="scope-load" viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <p class="readout" id="read-load"></p>
+      </figure>
+    </div>
+    <p class="verdict" id="verdict" role="status"></p>
+    <p class="fine">Calculated in your browser for an ideal transformer and a balanced load, over a tenth of a second at 60 Hz. The thesis used a full Simulink model, shown below.</p>
+  </section>
+
+  <main>
+    <section id="project" class="wrap sheet">
+      <p class="kicker">Graduation project</p>
+      <h2>Finding a fault the load can't see</h2>
+      <p class="thesis-title">Detecting Open Phase Conditions in Nuclear Auxiliary Power Systems Using Machine Learning. A two-person thesis at the University of Khartoum. I did the MATLAB and machine learning work.</p>
+
+      <div class="cols">
+        <div>
+          <h3>The problem</h3>
+          <p>When one of three phases is lost, no large fault current flows, so ordinary protection can miss it. Motors can keep running on the other two phases until they overheat.</p>
+          <p>In January 2012 it happened at Byron Station, a nuclear plant in the United States. None of the relays protecting the switchyard and transformers detected it.</p>
+        </div>
+        <div>
+          <h3>What we asked</h3>
+          <p>Can a small neural network spot the fault from plain voltage and current readings, better than it can from the quantities that protection relays normally use?</p>
+        </div>
+      </div>
+
+      <h3>The power system model</h3>
+      <p class="measure">We modeled a 13.8/230 kV network in Simulink: a generator, two 100 MVA transformers, a 10 km line, and loads that can start out unbalanced. A breaker opens phase A partway through each run.</p>
+      <figure class="wide">
+        <a href="images/thesis/simulink-model.webp"><img src="images/thesis/simulink-model-main.webp" width="2000" height="978" loading="lazy" alt="Simulink model: generator, step-up transformer, line, breaker on one phase, step-down transformer and loads, with RMS, phase and sequence measurements on both sides"></a>
+        <figcaption>The main part of the Simulink model, with meters on both sides of the step-down transformer. Select it to see the whole model.</figcaption>
+      </figure>
+
+      <h3>What the fault looks like</h3>
+      <p class="measure">With a wye-delta transformer, the currents before it change at once. The load voltages don't, because current circulating in the delta winding holds them up.</p>
+      <div class="pair">
+        <figure>
+          <img src="images/thesis/wye-delta-currents-before.webp" width="700" height="495" loading="lazy" alt="Simulated currents before the transformer: at 0.05 seconds one phase drops to zero and the other two grow">
+          <figcaption>Currents before the transformer. Phase A (yellow here) stops at 0.05 s and the other two grow by about 1.7 times.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/thesis/wye-delta-voltages-load.webp" width="700" height="495" loading="lazy" alt="Simulated load voltages: three even sine waves with no visible change at 0.05 seconds">
+          <figcaption>Load voltages in the same run. Nothing seems to happen.</figcaption>
+        </figure>
+      </div>
+
+      <div class="cols">
+        <div>
+          <h3>Making the data in MATLAB</h3>
+          <p>A script set up 10,000 load cases and ran them in parallel with <code>parsim</code>. Each run gave one healthy and one faulted reading at the same load, so the 20,000 samples are split evenly.</p>
+        </div>
+        <div>
+          <h3>Training the detector</h3>
+          <p>A Python and PyTorch pipeline trained the same small network on 14 different sets of inputs. One settings file controls every experiment, and each run saves its log, model and plots.</p>
+        </div>
+      </div>
+
+      <h3>What worked</h3>
+      <table class="bars">
+        <caption>Accuracy on 3,000 simulated test samples. Guessing would score 50%.</caption>
+        <thead><tr><th scope="col">Inputs</th><th scope="col">Accuracy</th></tr></thead>
+        <tbody>
+          <tr class="chosen"><th scope="row">All currents and voltages, both sides <b>(chosen)</b></th><td><span style="--v:95">95%</span></td></tr>
+          <tr><th scope="row">Relay quantities, load side</th><td><span style="--v:89">89%</span></td></tr>
+          <tr><th scope="row">Relay quantities, both sides</th><td><span style="--v:88">88%</span></td></tr>
+          <tr><th scope="row">Load voltages only</th><td><span style="--v:69">69%</span></td></tr>
+          <tr><th scope="row">Load currents only</th><td><span style="--v:54">54%</span></td></tr>
+        </tbody>
+      </table>
+      <p class="measure">The chosen model raised a false alarm on 7 of 1,500 healthy samples and missed 130 of 1,500 faults. The best relay-style model was the opposite: it caught practically every fault, but about one healthy sample in five set it off. Using both together is a good next step.</p>
+      <p class="measure">Currents measured right next to the breaker scored 100% on their own, because they show the open phase directly. We didn't choose them, since training on them alone was unstable.</p>
+
+      <h3>What it doesn't prove yet</h3>
+      <p class="measure">This is simulation only. Phase A was always the one that opened, the loads were static, and each setup was trained once. Before going near real equipment it needs motor loads, measurement noise, faults on every phase and repeated training runs.</p>
+    </section>
+
+    <section id="hardware" class="wrap sheet">
+      <h2>Sensors, signals and devices</h2>
+      <p class="measure">At Rayqube, a Dubai agency, I worked on interactive installations: cameras and buttons in, lights and screens out. It was client work, so there are no pictures here.</p>
+      <dl class="work">
+        <div><dt>Reading a sensor</dt><dd>Turned live data from Orbbec Femto Bolt depth cameras into control input, with tuned thresholds and filters.</dd></div>
+        <div><dt>Testing it properly</dt><dd>Replayed hand labeled test recordings through the detector to measure its accuracy. False detections fell by over 70%.</dd></div>
+        <div><dt>Calibrating the output</dt><dd>Compared video colors with what the LED tubes can produce, then designed a conversion that made the difference barely visible.</dd></div>
+        <div><dt>Driving devices</dt><dd>Controlled Astera LED tubes and other fixtures over DMX and Art-Net.</dd></div>
+        <div><dt>Wiring in physical controls</dt><dd>Connected Arduino buttons to the application. I worked on the application side.</dd></div>
+        <div><dt>Finding problems early</dt><dd>Built setup checks, a diagnostics overlay and simulated input, so the system could be tested without the camera.</dd></div>
+      </dl>
+    </section>
+
+    <section id="experience" class="wrap sheet">
+      <h2>Experience</h2>
+      <p class="measure">My jobs so far have been in software. These are the parts that carry over to engineering.</p>
+      <ol class="jobs">
+        <li><div><h3>Rayqube</h3><p>Interactive Developer (Contract)</p><p>Sep 2026 – Oct 2026, Dubai, UAE</p></div>
+          <p>Sensor data, device control, calibration and testing, as described above. Also built touchscreen kiosk apps and supported installations remotely.</p></li>
+        <li><div><h3>Sabil Systems Inc.</h3><p>Software Engineer</p><p>Dec 2024 – Present, Edmonton, Canada</p></div>
+          <p>Technical specifications, roadmaps and code review guidelines. Custom tools for the team, performance profiling and crash tracking.</p></li>
+        <li><div><h3>Capital Digital</h3><p>Game Developer</p><p>Mar 2024 – Dec 2024, Riyadh, Saudi Arabia</p></div>
+          <p>State machine logic for automated decision making in a game.</p></li>
+        <li><div><h3>Interactive Future</h3><p>Game Developer</p><p>Aug 2023 – Feb 2024, Riyadh, Saudi Arabia</p></div>
+          <p>Native Android modules in Java, connected to a larger application, plus libraries and internal tools.</p></li>
+        <li><div><h3>CTRL A Studios</h3><p>Game Developer</p><p>Apr 2022 – Jan 2023, Khartoum, Sudan</p></div>
+          <p>Debugging, unit testing, documentation and feasibility prototypes.</p></li>
+        <li><div><h3>The Code Effect</h3><p>AR Developer</p><p>Dec 2021 – Dec 2022, Khartoum, Sudan</p></div>
+          <p>Mobile apps connected to servers and databases for realtime data.</p></li>
+      </ol>
+    </section>
+
+    <section id="skills" class="wrap sheet">
+      <h2>Skills</h2>
+      <div class="cols">
+        <div>
+          <h3>Used in projects and jobs</h3>
+          <dl class="skills">
+            <dt>Simulation</dt><dd>MATLAB, Simulink, Simscape Electrical</dd>
+            <dt>Data and machine learning</dt><dd>Python, pandas, NumPy, PyTorch, scikit-learn</dd>
+            <dt>Devices</dt><dd>Depth cameras, DMX, Art-Net, LED fixtures, touchscreens, Arduino buttons</dd>
+            <dt>Software</dt><dd>C#, Java, SQL, Bash, Git, unit testing</dd>
+            <dt>Office</dt><dd>Word, PowerPoint, Excel</dd>
+          </dl>
+        </div>
+        <div>
+          <h3>Studied at university</h3>
+          <dl class="skills">
+            <dt>Control</dt><dd>Control systems, instrumentation, PLC fundamentals</dd>
+            <dt>Power</dt><dd>Power systems, fault analysis and protection</dd>
+            <dt>Circuits and machines</dt><dd>Circuit analysis, motors and generators</dd>
+            <dt>Field devices</dt><dd>Sensors and actuators</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="cols edu">
+        <div>
+          <h3>Education</h3>
+          <p><b>Bachelor's degree in Electrical and Electronics Engineering</b><br>University of Khartoum<br>Specialized in Control and Instrumentation</p>
+        </div>
+        <div>
+          <h3>Volunteering</h3>
+          <p><b>Technical Team Coordinator, 2018</b><br>IEEE University of Khartoum Student Branch<br>Led the technical team, organized workshops with industry experts and mentored students.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="wrap contact">
+    <div>
+      <h2 class="plate">Get in touch</h2>
+      <p>I'm open to electrical, control, instrumentation and engineering software roles. Email reaches me fastest.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-main" href="mailto:ahmed.elnour.official@gmail.com">ahmed.elnour.official@gmail.com</a>
+      <a class="btn" href="cv/electrical-engineer.pdf" download="Ahmed Elnour - Electrical and Electronics Engineer.pdf">Download my CV</a>
+      <a class="btn" href="https://www.linkedin.com/in/ahmedelnour123">LinkedIn</a>
+      <a class="btn" href="https://github.com/ahmedelnour123">GitHub</a>
+    </div>
+  </footer>
+
+  <script src="assets/panel.js"></script>
+</body>
+</html>

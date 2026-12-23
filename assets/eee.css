@@ -1,0 +1,173 @@
+/*
+ * The look comes from an electrical cabinet: light gray enclosure paint (RAL 7035),
+ * engraved black labels, and red, yellow and blue phase conductors.
+ */
+@font-face { font-family: "Barlow Semi Condensed"; src: url("fonts/barlow-semi-condensed-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("fonts/atkinson-hyperlegible-next.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+
+:root {
+  --cabinet: #cbd0cc;
+  --cabinet-dark: #b3bab5;
+  --sheet: #fbfcfb;
+  --ink: #1b211e;
+  --soft: #4a544e;
+  --line: #c3c9c5;
+  --label: #1b211e;
+  --phase-a: #c4161c;
+  --phase-b: #dba400;
+  --phase-c: #1c5fa8;
+  --close: #17713f;
+  --head: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+  --text: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--cabinet); color: var(--ink); font: 400 1.0625rem/1.6 var(--text); }
+h1, h2, h3 { font-family: var(--head); font-weight: 600; line-height: 1.1; margin: 0; text-wrap: balance; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+figure { margin: 0; }
+code { font-size: .95em; }
+:focus-visible { outline: 3px solid var(--phase-c); outline-offset: 3px; }
+
+.wrap { width: min(100% - 2rem, 70rem); margin-inline: auto; }
+.measure { max-width: 42rem; }
+.skip-link { position: absolute; left: 1rem; top: -5rem; padding: .7rem 1rem; background: var(--label); color: #fff; z-index: 2; }
+.skip-link:focus { top: 1rem; }
+
+/* Header */
+.nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-block: 1rem; }
+.nav a { color: var(--ink); text-decoration: none; padding-block: .6rem; }
+.nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
+.intro { display: grid; gap: 1.25rem 3rem; padding-block: clamp(1.5rem, 5vw, 3.5rem) 2.5rem; }
+h1 { font-size: clamp(3.2rem, 10vw, 6.2rem); line-height: .92; letter-spacing: -.015em; }
+.lead { font-size: 1.25rem; line-height: 1.5; max-width: 36rem; }
+@media (min-width: 56rem) { .intro { grid-template-columns: auto 1fr; align-items: end; } .intro .actions { margin-bottom: .3rem; } }
+
+/* Buttons */
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.btn { display: inline-flex; align-items: center; min-height: 2.9rem; padding: .5rem 1.1rem; border: 2px solid var(--label); border-radius: 4px; background: var(--sheet); color: var(--ink); font: 600 1rem/1.2 var(--text); text-decoration: none; cursor: pointer; overflow-wrap: anywhere; }
+.btn:hover { background: #e6eae7; }
+.btn-main { background: var(--label); color: #fff; }
+.btn-main:hover { background: #38423c; }
+/* Sits on the diagram, right above the breaker it works. --h is the diagram's height, --right the breaker's distance from its right edge. */
+.btn-breaker { scroll-margin-top: 14rem; position: absolute; z-index: 1; top: 0; right: var(--right); transform: translateX(50%); background: var(--phase-a); border-color: var(--phase-a); color: #fff; width: 10rem; min-height: 3.1rem; justify-content: center; font-size: 1.1rem; box-shadow: 0 4px 0 #7f0b10; }
+.btn-breaker::before { content: ""; position: absolute; top: calc(100% + 6px); left: 50%; width: 3px; height: 1.6rem; margin-left: -1.5px; background: var(--ink); }
+.btn-breaker::after { content: ""; position: absolute; inset: -2px; border-radius: 4px; pointer-events: none; }
+.btn-breaker:active { translate: 0 3px; box-shadow: 0 1px 0 #7f0b10; }
+.invite .btn-breaker::after { animation: invite 1.5s ease-out 4; }
+@keyframes invite { from { box-shadow: 0 0 0 0 rgb(196 22 28 / .6); } 80%, to { box-shadow: 0 0 0 20px rgb(196 22 28 / 0); } }
+.btn-breaker:hover { background: #a30f15; }
+.is-open .btn-breaker { box-shadow: 0 4px 0 #0c4526; background: var(--close); border-color: var(--close); }
+.is-open .btn-breaker:hover { background: #105a31; }
+
+/* Engraved label */
+.plate { display: inline-block; background: var(--label); color: #fff; font-size: 1.5rem; padding: .45rem .9rem .5rem; border-radius: 3px; margin-bottom: .8rem; }
+
+/* Working panel */
+.panel { border: 2px solid var(--cabinet-dark); border-radius: 6px; padding: clamp(1rem, 3vw, 2rem); background: #d9ddda; }
+.panel-top { display: grid; gap: .5rem 2rem; }
+.panel-top p { margin: 0; max-width: 30rem; }
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem 1.5rem; margin-top: .75rem; }
+.switch { border: 0; padding: 0; margin: 0; display: flex; }
+.switch legend { padding: 0 0 .35rem; font-size: .95rem; }
+.switch span { display: flex; align-items: center; min-height: 2.9rem; padding: .4rem 1rem; border: 2px solid var(--label); background: var(--sheet); cursor: pointer; }
+.switch label:first-of-type span { border-radius: 4px 0 0 4px; }
+.switch label:last-of-type span { border-radius: 0 4px 4px 0; border-left: 0; }
+.switch input { position: absolute; opacity: 0; }
+.switch input:checked + span { background: var(--label); color: #fff; }
+.switch input:focus-visible + span { outline: 3px solid var(--phase-c); outline-offset: 3px; }
+@media (min-width: 56rem) { .panel-top { grid-template-columns: 1fr auto; align-items: end; } }
+
+.mimic-wrap > * { --h: 12.5rem; --right: calc(2.2 * var(--h)); }
+.mimic-wrap { position: relative; container-type: inline-size; padding-top: 3.3rem; margin-block: 2rem 1rem; }
+.mimic { width: 100%; height: var(--h); }
+.mimic .hit { fill: transparent; cursor: pointer; }
+.mimic path, .mimic line { fill: none; stroke-width: 5; }
+.mimic .a { stroke: var(--phase-a); } .mimic .b { stroke: var(--phase-b); } .mimic .c { stroke: var(--phase-c); }
+.mimic .gear circle, .mimic .gear rect { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.mimic .gear circle:first-child, .mimic .gear rect { fill: var(--sheet); }
+.mimic .gear .body { fill: #d9ddda; stroke: none; }
+.mimic .gear path, .mimic .symbols path { stroke: var(--ink); stroke-width: 2.5; }
+.mimic .blade circle { fill: var(--ink); }
+.mimic .blade line { transform-origin: 598px 60px; transition: transform .18s ease-in; }
+.mimic .meters circle { fill: var(--sheet); stroke: var(--ink); stroke-width: 2.5; }
+.mimic text { font: 400 15px var(--text); fill: var(--ink); text-anchor: middle; }
+@media (max-width: 40rem) {
+  .mimic-wrap > * { --h: min(8rem, 39cqw); }
+  /* The button starts at the left edge here, and its stem still points at the breaker */
+  .mimic-wrap { padding-top: 4rem; }
+  .btn-breaker { right: auto; left: 0; transform: none; }
+  .btn-breaker::before { left: calc(100cqw - var(--right) - 2px); height: 1rem; }
+  .mimic text { font-size: 20px; }
+}
+.mimic .sec-wye { display: none; }
+.is-wye .mimic .sec-wye { display: inline; } .is-wye .mimic .sec-delta { display: none; }
+.is-open .mimic .blade line { transform: rotate(-32deg); }
+.is-open .mimic .lost, .is-open.is-wye .mimic .load-a { stroke: #8b948e; stroke-dasharray: 9 8; }
+
+.records { display: grid; gap: 1.25rem; }
+.records figure { background: var(--sheet); border: 1px solid var(--cabinet-dark); padding: .9rem 1rem; min-width: 0; }
+.records svg { width: 100%; height: 11rem; margin-block: .6rem; }
+.records .grid { stroke: #dfe4e0; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.records .mark { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+.records .t { fill: none; stroke-width: 2.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.records .t0 { stroke: var(--phase-a); } .records .t1 { stroke: var(--phase-b); } .records .t2 { stroke: var(--phase-c); }
+.readout { display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; margin: 0; font-variant-numeric: tabular-nums; }
+.readout span::before { content: ""; display: inline-block; width: 1.1rem; height: .3rem; margin-right: .45rem; vertical-align: .22em; background: var(--k); }
+.verdict { margin: 1.2rem 0 .6rem; font-size: 1.15rem; min-height: 3.2em; max-width: 46rem; }
+.fine { font-size: .95rem; color: var(--soft); margin: 0; max-width: 46rem; }
+@media (min-width: 48rem) { .records { grid-template-columns: 1fr 1fr; } .verdict { min-height: 0; } }
+
+/* Document sheets */
+.sheet { background: var(--sheet); border-radius: 6px; margin-block: 1.5rem; padding: clamp(1.5rem, 5vw, 4rem) clamp(1.1rem, 5vw, 4rem); scroll-margin-top: 1rem; }
+.sheet h2 { font-size: clamp(2.1rem, 5vw, 3.2rem); margin-bottom: 1rem; }
+.sheet h3 { font-size: 1.5rem; margin: 2.5rem 0 .6rem; }
+.kicker { margin: 0 0 .3rem; color: var(--soft); }
+.thesis-title { font-size: 1.15rem; max-width: 44rem; }
+.cols { display: grid; gap: 0 4rem; }
+@media (min-width: 48rem) { .cols { grid-template-columns: 1fr 1fr; } }
+figcaption { font-size: .97rem; color: var(--soft); margin-top: .6rem; }
+.records figcaption { margin: 0; color: var(--ink); }
+.wide { margin-top: 1.5rem; }
+.wide a { display: block; border: 1px solid var(--line); padding: 1rem; background: #fff; }
+.pair { display: grid; gap: 2rem; margin-top: 1.5rem; }
+@media (min-width: 48rem) { .pair { grid-template-columns: 1fr 1fr; } }
+
+.bars { width: 100%; border-collapse: collapse; margin: .5rem 0 1.8rem; }
+.bars caption { text-align: left; padding-bottom: .8rem; color: var(--soft); }
+.bars thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+.bars th { text-align: left; font-weight: 400; padding: .45rem 1.5rem .45rem 0; width: 21rem; }
+.bars td { padding: .45rem 0; }
+.bars span { display: flex; align-items: center; justify-content: end; width: calc(var(--v) * 1%); min-height: 2rem; padding-inline: .6rem; background: var(--cabinet); font-weight: 600; font-variant-numeric: tabular-nums; }
+.bars .chosen span { background: var(--phase-c); color: #fff; }
+@media (max-width: 47.99rem) { .bars tr, .bars th, .bars td, .bars tbody { display: block; width: auto; } .bars th { padding-bottom: 0; } }
+
+.work { margin: 2rem 0 0; }
+.work div { display: grid; gap: .2rem 2rem; padding-block: 1rem; border-top: 1px solid var(--line); }
+.work dt { font: 600 1.35rem/1.25 var(--head); }
+.work dd { margin: 0; max-width: 40rem; }
+@media (min-width: 48rem) { .work div { grid-template-columns: 17rem 1fr; } }
+
+.jobs { list-style: none; margin: 2rem 0 0; padding: 0; }
+.jobs li { display: grid; gap: .5rem 2rem; padding-block: 1.2rem; border-top: 1px solid var(--line); }
+.jobs h3 { font-size: 1.35rem; margin: 0 0 .2rem; }
+.jobs p { margin: 0; max-width: 40rem; }
+.jobs div p + p { color: var(--soft); font-size: .97rem; }
+@media (min-width: 48rem) { .jobs li { grid-template-columns: 17rem 1fr; } }
+
+.skills { margin: 0; }
+.skills dt { font-weight: 700; margin-top: .9rem; }
+.skills dd { margin: 0; }
+.sheet h2 + .cols > :first-child h3 { margin-top: .5rem; }
+@media (min-width: 48rem) { .sheet h2 + .cols h3 { margin-top: .5rem; } }
+.edu { margin-top: 2.5rem; border-top: 1px solid var(--line); }
+.edu h3 { margin-top: 1.8rem; }
+
+.contact { padding-block: 2.5rem 4rem; }
+.contact p { max-width: 34rem; font-size: 1.15rem; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .invite .btn-breaker::after { animation: none; } .mimic .blade line { transition: none; } }
